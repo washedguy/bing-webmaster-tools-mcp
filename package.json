@@ -1,5 +1,5 @@
 {
-  "name": "bing-webmaster-tools-mcp",
+  "name": "@washedguy/bing-webmaster-tools-mcp",
   "version": "1.0.0",
   "description": "Security-first, ToS-compliant Model Context Protocol (MCP) server for the official Bing Webmaster Tools JSON API & IndexNow",
   "type": "module",
@@ -12,6 +12,18 @@
     "README.md",
     "LICENSE"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/washedguy/bing-webmaster-tools-mcp.git"
+  },
+  "homepage": "https://github.com/washedguy/bing-webmaster-tools-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/washedguy/bing-webmaster-tools-mcp/issues"
+  },
+  "author": "washed.dev (https://washed.dev)",
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
@@ -21,7 +33,8 @@
     "start": "node dist/index.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [
     "mcp",

@@ -1,5 +1,3 @@
-import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { BingWebmasterClient } from './client/bing-client.js';
 import type { BingSite } from './client/types.js';
 import { loadConfig } from './config.js';
@@ -35,15 +33,14 @@ Environment Variables:
 `;
 }
 
-export function formatInitSnippets(entryPath?: string): string {
-  const resolvedEntry =
-    entryPath ?? resolve(fileURLToPath(import.meta.url), '..', 'index.js');
+export const NPM_PACKAGE_NAME = '@washedguy/bing-webmaster-tools-mcp';
 
+export function formatInitSnippets(): string {
   const baseConfig = {
     mcpServers: {
       'bing-webmaster': {
-        command: 'node',
-        args: [resolvedEntry],
+        command: 'npx',
+        args: ['-y', NPM_PACKAGE_NAME],
         env: {
           BING_WEBMASTER_API_KEY: 'YOUR_BING_WEBMASTER_API_KEY',
           BING_MCP_MODE: 'readonly',
@@ -55,8 +52,8 @@ export function formatInitSnippets(entryPath?: string): string {
   const submitWithIndexNow = {
     mcpServers: {
       'bing-webmaster': {
-        command: 'node',
-        args: [resolvedEntry],
+        command: 'npx',
+        args: ['-y', NPM_PACKAGE_NAME],
         env: {
           BING_WEBMASTER_API_KEY: 'YOUR_BING_WEBMASTER_API_KEY',
           BING_MCP_MODE: 'submit',
@@ -76,10 +73,10 @@ export function formatInitSnippets(entryPath?: string): string {
     JSON.stringify(submitWithIndexNow, null, 2),
     '',
     '3) Claude Code CLI:',
-    `claude mcp add bing-webmaster -e BING_WEBMASTER_API_KEY=YOUR_KEY -e BING_MCP_MODE=readonly -- node "${resolvedEntry}"`,
+    `claude mcp add bing-webmaster -e BING_WEBMASTER_API_KEY=YOUR_KEY -e BING_MCP_MODE=readonly -- npx -y ${NPM_PACKAGE_NAME}`,
     '',
     '4) Verify setup:',
-    `BING_WEBMASTER_API_KEY=YOUR_KEY node "${resolvedEntry}" --doctor`,
+    `BING_WEBMASTER_API_KEY=YOUR_KEY npx -y ${NPM_PACKAGE_NAME} --doctor`,
     '',
   ].join('\n');
 }

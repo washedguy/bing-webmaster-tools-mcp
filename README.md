@@ -5,23 +5,14 @@ MCP server for Bing Webmaster Tools analytics, crawl diagnostics, URL/content su
 ## Install
 
 1. Install [Node.js](https://nodejs.org/) (v20 or newer) and generate an API key in **Bing Webmaster Tools -> Settings -> API Access**.
-2. Clone and build the server (or run via `npx` once published):
-
-```bash
-git clone https://github.com/washedguy/bing-webmaster-tools-mcp.git
-cd bing-webmaster-tools-mcp
-npm install
-npm run build
-```
-
-3. Add this server to your MCP client's configuration:
+2. Add this server to your MCP client's configuration:
 
 ```json
 {
   "mcpServers": {
     "bing-webmaster": {
-      "command": "node",
-      "args": ["/absolute/path/to/bing-webmaster-tools-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "@washedguy/bing-webmaster-tools-mcp"],
       "env": {
         "BING_WEBMASTER_API_KEY": "YOUR_BING_WEBMASTER_API_KEY",
         "BING_MCP_MODE": "readonly"
@@ -31,7 +22,7 @@ npm run build
 }
 ```
 
-Run `node dist/index.js --init` to print ready-to-paste snippets for Claude Desktop, Claude Code, Cursor, and T3 Code.
+Run `npx -y @washedguy/bing-webmaster-tools-mcp --init` to print ready-to-paste snippets for Claude Desktop, Claude Code, Cursor, and T3 Code.
 
 ## Tools
 

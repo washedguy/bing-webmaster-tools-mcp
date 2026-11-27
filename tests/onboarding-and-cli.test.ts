@@ -30,8 +30,9 @@ describe('Onboarding guides & CLI helpers', () => {
     expect(help).toContain('BING_WEBMASTER_API_KEY');
     expect(help).toContain('INDEXNOW_API_KEY');
 
-    const init = formatInitSnippets('/app/dist/index.js');
+    const init = formatInitSnippets();
     expect(init).toContain('YOUR_BING_WEBMASTER_API_KEY');
+    expect(init).toContain('@washedguy/bing-webmaster-tools-mcp');
     expect(init).toContain('INDEXNOW_API_KEY');
     expect(init).toContain('claude mcp add');
   });
